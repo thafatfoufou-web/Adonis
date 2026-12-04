@@ -1,3 +1,8 @@
+build/
+dist/
+*.spec
 venv/
 __pycache__/
-*.pyc
+*.zip
+*.odt
+*~

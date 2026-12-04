@@ -1,163 +1,110 @@
 {
- "mira": [
+"mira": [
   {
-   "variants": [
-    [
-     "Back again, {player}? The lilies are doing well this year."
-    ],
-    [
-     "Have you watered your crops today? ...Of course you have. I'm sure. I'm only asking!"
-    ],
-    [
-     "Dolores is sulking. I complimented the roses first. She sure is one jealous little thing!"
-    ],
-    [
-     "Hungry? Granny always bakes too much. Remind me and I'll bring you something."
-    ],
-    [
-     "While I do like Ariane, she is a bit... hard to talk to. Sometimes it feels like I'm talking to a plant! ...Oh, wait. No, sorry!",
-     "No offense, Dolores, you're a wonderful listener."
-    ],
-    [
-     "I told Maya she could help with the main dish for the festival, and now I'm slightly terrified. Pray for our stomachs, {player}."
-    ],
-    [
-     "Have you seen Tom today? That boy needs to learn how to say 'no' before he ends up building his own coffin."
-    ],
-    [
-     "Jonas tried to sell me 'exotic valley fertilizer' yesterday. It was literally just dirt from behind his own shop.",
-     "The man has nerve, I'll give him that."
-    ],
-    [
-     "Cyrus rarely leaves his house so its pretty difficult to get a hold of him, however he's such a interesting guy it makes it totally worth it"
-    ],
-    [
-     "Oh, good, you're here. Say something, anything! It's too quiet today. ...There, much better."
+    "variants": [
+      ["[happy] Back again, {player}? The lilies are doing well this year."],
+      ["[laugh] Have you watered your crops today? ...Of course you have. I'm sure. I'm only asking!"],
+      ["[laugh] Dolores is sulking. I complimented the roses first. She sure is one jealous little thing!"],
+      ["[happy] Hungry? Granny always bakes too much. Remind me and I'll bring you something."],
+      [
+        "[worried] While I do like Ariane, she is a bit... hard to talk to. Sometimes it feels like I'm talking to a plant!",
+        "[laugh] ...Oh, wait. No, sorry! No offense, Dolores, you're a wonderful listener."
+      ],
+      ["[worried] I told Maya she could help with the main dish for the festival, and now I'm slightly terrified. Pray for our stomachs, {player}."],
+      ["[worried] Have you seen Tom today? That boy needs to learn how to say 'no' before he ends up building his own coffin."],
+      [
+        "[angry] Jonas tried to sell me 'exotic valley fertilizer' yesterday. It was literally just dirt from behind his own shop.",
+        "[normal] The man has nerve, I'll give him that."
+      ],
+      ["[normal] Cyrus rarely leaves his house so its pretty difficult to get a hold of him, however he's such a interesting guy it makes it totally worth it"],
+      ["[worried] Oh, good, you're here. Say something, anything! It's too quiet today. ...There, much better."]
     ]
-   ]
   },
   {
-   "requires": [
-    "met_mira"
-   ],
-   "forbids": [
-    "q01_done"
-   ],
-   "lines": [
-    "Shovel first, then a seed, then the watering can, {player}. One tile is enough to start!"
-   ]
+    "requires": ["met_mira"],
+    "forbids": ["q01_done"],
+    "lines": [
+      "[happy] Shovel first, then a seed, then the watering can, {player}. One tile is enough to start!"
+    ]
   },
   {
-   "requires": [
-    "q02_started"
-   ],
-   "forbids": [
-    "q02_done"
-   ],
-   "lines": [
-    "Before your first harvest you should say hello to everyone, {player}. It's a small village, you'll meet them all in no time!",
-    "Maya and her sister, Ariane, Tom, Jonas at the shop... and the old folks, and Cyrus too, if you can find him. Go on!"
-   ]
+    "requires": ["q02_started"],
+    "forbids": ["q02_done"],
+    "lines": [
+      "[normal] Before your first harvest you should say hello to everyone, {player}. It's a small village, you'll meet them all in no time!",
+      "[happy] Maya and her sister, Ariane, Tom, Jonas at the shop... and the old folks, and Cyrus too, if you can find him. Go on!"
+    ]
   },
   {
-   "requires": [
-    "met_mira",
-    "q02_started"
-   ],
-   "forbids": [
-    "q01_done",
-    "q02_done"
-   ],
-   "lines": [
-    "Don't forget to take care of your crops: plant then water, and if you have time you can say hello to everyone in town, who knows they may",
-    "have interesting stories to tell!"
-   ]
+    "requires": ["met_mira", "q02_started"],
+    "forbids": ["q01_done", "q02_done"],
+    "lines": [
+      "[normal] Don't forget to take care of your crops: plant then water, and if you have time you can say hello to everyone in town",
+      "[happy]  who knows they may have interesting stories to tell!"
+    ]
   },
   {
-   "day_min": 1,
-   "forbids": [
-    "mira_c1"
-   ],
-   "daily": true,
-   "sets": [
-    "mira_c1",
-    "met_mira"
-   ],
-   "lines": [
-    "Oh, there you are! {player}, right? I've been watching the road since sunrise. I'm Zoe, I run the flower stall by the square.",
-    "Welcome to the valley! Everyone's been wondering who'd take the old farm. Granny said someone with strong hands.",
-    "And look at that, strong hands! Right, a proper tour!",
-    "The shop is that way, Jonas runs it, he arrived a few months ago, so I'm pretty sure you'll get along.",
-    "We really prioritize local produce so Jonas will be buying anything you sell, to sell something all you need to do is drop it in the shipping box by your house.",
-    "Oh and as you can tell, the house behind you has your bed.",
-    "You can sleep there and replenish your energy, Don't go to bed too late or else you'll be too tired the next day.",
-    "These are cauliflower seeds. Five of them. Don't make that face, everyone starts with cauliflower. It's honest food.",
-    "Shovel to dig a patch, then a seed, then the watering can. Just one tile for now. I'll stand here and watch. I won't say anything...",
-    "OK I'm going to say something. But do go on!"
-   ],
-   "gives": [
-    {
-     "item": "cauliflower_seeds",
-     "count": 5
-    }
-   ]
+    "day_min": 1,
+    "forbids": ["mira_c1"],
+    "daily": true,
+    "sets": ["mira_c1", "met_mira"],
+    "lines": [
+      "[happy] Oh, there you are! {player}, right? I've been watching the road since sunrise. I'm Zoe, I run the flower stall by the square.",
+      "[happy] Welcome to the valley! Everyone's been wondering who'd take the old farm. Granny said someone with strong hands.",
+      "[laugh] And look at that, strong hands! Right, a proper tour!",
+      "[normal] The shop is that way, Jonas runs it, he arrived a few months ago, so I'm pretty sure you'll get along.",
+      "[normal] We really prioritize local produce so Jonas will be buying anything you sell, to sell something all you need to do is drop it in the shipping box by your house.",
+      "[normal] Oh and as you can tell, the house behind you has your bed.",
+      "[normal] You can sleep there and replenish your energy, Don't go to bed too late or else you'll be too tired the next day.",
+      "[laugh] These are cauliflower seeds. Five of them. Don't make that face, everyone starts with cauliflower. It's honest food.",
+      "[happy] Shovel to dig a patch, then a seed, then the watering can. Just one tile for now. I'll stand here and watch. I won't say anything...",
+      "[laugh] OK I'm going to say something. But do go on!"
+    ],
+    "gives": [
+      {"item": "cauliflower_seeds", "count": 5}
+    ]
   },
   {
-   "day_min": 2,
-   "requires": [
-    "mira_c1"
-   ],
-   "forbids": [
-    "mira_c2"
-   ],
-   "daily": true,
-   "sets": [
-    "mira_c2"
-   ],
-   "lines": [
-    "Oh, {player}! Look, look, the flowers by the fence are mine. Well, the village's. But I planted them, so, mine. They all have names.",
-    "That one's Dolores. She's dramatic, she wilts if you don't compliment her. Don't laugh, it works! Do you talk to your plants?",
-    "You should. They grow better. Granny says so, and Granny's never wrong. Don't tell her I said that.",
-    "Anyway, once you've settled in I want you to meet everybody. A village is only as good as the people who bother with each other.",
-    "Some mornings it's so quiet here. So I need someone to talk to, I know I know talk A lot, Stop me whenever you like.",
-    "...No, don't actually stop me."
-   ]
+    "day_min": 2,
+    "requires": ["mira_c1"],
+    "forbids": ["mira_c2"],
+    "daily": true,
+    "sets": ["mira_c2"],
+    "lines": [
+      "[happy] Oh, {player}! Look, look, the flowers by the fence are mine. Well, the village's. But I planted them, so, mine. They all have names.",
+      "[laugh] That one's Dolores. She's dramatic, she wilts if you don't compliment her. Don't laugh, it works! Do you talk to your plants?",
+      "[laugh] You should. They grow better. Granny says so, and Granny's never wrong. Don't tell her I said that.",
+      "[normal] Anyway, once you've settled in I want you to meet everybody. A village is only as good as the people who bother with each other.",
+      "[scared] ... Some mornings, it's so quiet here. So I need someone to talk to",
+      "[laugh] I know I know talk A lot, Stop me whenever you like.",
+      "[worried] ...No, don't actually stop me."
+    ]
   },
   {
-   "day_min": 5,
-   "requires": [
-    "mira_c2"
-   ],
-   "forbids": [
-    "mira_c3"
-   ],
-   "daily": true,
-   "sets": [
-    "mira_c3"
-   ],
-   "lines": [
-    "Come by the stall sometime and I'll teach you the flower names. Every one has a story.",
-    "The marigold nearly got named after a grumpy duke! Do you have a favorite yet? You don't have to.",
-    "Most people say roses. such a generic answer! But not necessarily bad, I just think you should get to know them better before deciding!",
-    "I want this village to be the happiest place in the valley. It already is, I know. But you can always do a bit more.",
-    "There's always a bit more. I plan everything.",
-    "Market days, the harvest supper, something big for the summer... it's months away and I already have a list. Granny teases me. ...",
-    "Oh Sorry! ...What was I saying? Right. Lists. I love lists."
-   ]
+    "day_min": 5,
+    "requires": ["mira_c2"],
+    "forbids": ["mira_c3"],
+    "daily": true,
+    "sets": ["mira_c3"],
+    "lines": [
+      "[happy] Come by the stall sometime and I'll teach you the flower names. Every one has a story.",
+      "[laugh] The marigold nearly got named after a grumpy duke! Do you have a favorite yet? You don't have to.",
+      "[normal] Most people say roses. such a generic answer! But not necessarily bad, I just think you should get to know them better before deciding!",
+      "[worried] I want this village to be the happiest place in the valley. It already is, I know. But you can always do a bit more.",
+      "[normal] There's always a bit more...so  I plan everything.",
+      "[happy] Market days, the harvest supper, something big for the summer... it's months away and I already have a list. Granny teases me. ...",
+      "[laugh] Oh Sorry! ...What was I saying? Right. Lists. I love lists."
+    ]
   },
   {
-   "requires": [
-    "festival_supplied"
-   ],
-   "forbids": [
-    "bad_end_1"
-   ],
-   "lines": [
-    "You did it, {player}! Everything's ready. The village will be so pleased. Rest up.",
-    "The festival is on Summer 15, and I want you there, bright and early!"
-   ]
+    "requires": ["festival_supplied"],
+    "forbids": ["bad_end_1"],
+    "lines": [
+      "[happy] You did it, {player}! Everything's ready. The village will be so pleased. Rest up.",
+      "[happy] The festival is on Summer 15, and I want you there, bright and early!"
+    ]
   }
- ],
+],
  "tom": [
   {
    "variants": [

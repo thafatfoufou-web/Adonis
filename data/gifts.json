@@ -8,7 +8,7 @@
         "music_player",
         "tea_cup",
         "daisy",
-        "crimson_rhododendron",
+        "hino",
         "sapphire"
       ],
       "like": [
@@ -99,7 +99,7 @@
         "perfume_sample",
         "joint_cream",
         "daisy",
-        "crimson_rhododendron",
+        "hino",
         "daffodil",
         "lily",
         "cookie",
@@ -125,7 +125,7 @@
       ],
       "like": [
         "daisy",
-        "crimson_rhododendron",
+        "hino",
         "scroll",
         "feather",
         "clover",
@@ -215,7 +215,7 @@
         "potato_soup"
       ],
       "dislike": [
-        "crimson_rhododendron",
+        "hino",
         "daisy",
         "daffodil",
         "lily",
@@ -243,7 +243,7 @@
         "milk",
         "herb",
         "daisy",
-        "crimson_rhododendron",
+        "hino",
         "daffodil",
         "lily",
         "pearl",
@@ -268,7 +268,7 @@
     },
     "cyrus": {
       "love": [
-        "crimson_rhododendron",
+        "hino",
         "feather",
         "book",
         "brooch",
@@ -305,7 +305,7 @@
     },
     "littleGirl": {
       "love": [
-        "crimson_rhododendron",
+        "hino",
         "daisy",
         "candy",
         "cupcake",
@@ -366,7 +366,7 @@
       ],
       "dislike": [
         "daisy",
-        "crimson_rhododendron",
+        "hino",
         "daffodil",
         "lily",
         "clover",
@@ -407,7 +407,7 @@
         "ribs",
         "wood",
         "skull",
-        "crimson_rhododendron",
+        "hino",
         "cursebook",
         "worn_axe"
       ]
@@ -420,7 +420,7 @@
       "music_player": "Oh... music. For the quiet days. ...How did you know? Never mind. Thank you so much.",
       "tea_cup": "A cup of tea! Sit, sit, I’ll pour. Nothing beats stories over tea. Thank you, {player}!",
       "daisy": "A daisy! Simple and perfect. Everything I’d have picked myself. Thank you!",
-      "crimson_rhododendron": "Oh a wildflower! Red as a festival ribbon. It’s going on the stall right now!",
+      "hino": "Oh a wildflower! Red as a festival ribbon. It’s going on the stall right now!",
       "sapphire": "A sapphire! The colour of my eyes. Thank you, {player}.",
       "cupcake": "That looks delicious Thank you, {player}!",
       "donut": "That looks delicious Thank you, {player}!",
@@ -492,7 +492,7 @@
       "perfume_sample": "A perfume sample? It’s, ah, nice. Aunt Ariane makes these. Thank you!",
       "joint_cream": "Joint cream? I do bend over the bench a lot. Thank you. Don’t tell Grandpa.",
       "daisy": "A daisy! Thank you. I’ll show it to Aunt Ariane.",
-      "crimson_rhododendron": "A Crimson Rhododendron. It’s very red. Like my pin! Thank you.",
+      "hino": "A Crimson Rhododendron. It’s very red. Like my pin! Thank you.",
       "daffodil": "A daffodil. I’ll, um, put it in water. Do daffodils want water? Yes. Thank you.",
       "lily": "A lily! Zoe would love this. Thank you. I mean, I do too!",
       "cookie": "A cookie! Thank you. Aunt Ariane doesn’t approve of sugar. I’ll eat it behind the workshop.",
@@ -521,7 +521,7 @@
       "daffodil": "...A daffodil. You noticed. Thank you. I’ll press it in the notebook.",
       "paper": "Paper. Clean, plenty of it. My notebook thanks you. So do I.",
       "daisy": "...A daisy. You noticed. Thank you. Simple things are the best.",
-      "crimson_rhododendron": "...A Crimson Rhododendron. You noticed. Thank you. I’ll dry it carefully.",
+      "hino": "...A Crimson Rhododendron. You noticed. Thank you. I’ll dry it carefully.",
       "scroll": "A scroll. Written by hand? Someone wrote it down. Good. Thank you.",
       "feather": "A quill. Good for the notebook. Thank you.",
       "clover": "Clover. Common, but I’ve not pressed one yet. Thank you.",
@@ -601,7 +601,7 @@
       "sandwich": "Yummy, thanks!",
       "soup": "Yummy, thanks!",
       "potato_soup": "Yummy, thanks!",
-      "crimson_rhododendron": "A red flower? What do I do with that, forge it?",
+      "hino": "A red flower? What do I do with that, forge it?",
       "daisy": "A daisy? Um. It’ll wilt in the forge. Thank you. I think.",
       "daffodil": "A daffodil? Why ?. Sorry. Thank you!",
       "lily": "A lily? Too fancy. I’d drop it. Thank you, I suppose.",
@@ -623,7 +623,7 @@
       "milk": "Hmmm just like they say a way to man’s heart is through his stomach, thank you",
       "herb": "Pretty useful, thanks for thinking of me",
       "daisy": "How beautiful, thank you",
-      "crimson_rhododendron": "How beautiful, thank you",
+      "hino": "How beautiful, thank you",
       "daffodil": "How beautiful, thank you",
       "lily": "How beautiful, thank you",
       "pearl": "How beautiful, thank you",
@@ -644,7 +644,7 @@
       "coffee": "Coffee? Heresy! I’m a tea man. ...Thank you. I’ll be polite about it. Barely."
     },
     "cyrus": {
-      "crimson_rhododendron": "A flower... the same color as the flower on my chest. It reminds me of things I try not to forget. Thank you. Truly",
+      "hino": "A flower... the same color as the flower on my chest. It reminds me of things I try not to forget. Thank you. Truly",
       "feather": "\"A quill . thank you. I’ll put it to paper tonight, before the ink dries in my head. It’s lovely.\"",
       "book": "\"A book... pages waiting to be lived in. Thank you, {player}. It’s... leaving me without words, which I suppose is rather ironic for a writer.\"",
       "brooch": "\"A brooch. Small, intricate, carrying weight far beyond its size. Thank you... I shall pin it close to my heart.\"",
@@ -675,7 +675,7 @@
       "perfume": "\"Such a strong smell, I’m not sure I like it.\""
     },
     "littleGirl": {
-      "crimson_rhododendron": "A flower!!! It’s like a tiny fire! Is it for ME? I’m gonna put it right in my hair! Thank you thank you thank you!",
+      "hino": "A flower!!! It’s like a tiny fire! Is it for ME? I’m gonna put it right in my hair! Thank you thank you thank you!",
       "daisy": "A white flower!! Is it for me? I’ll draw it AND wear it! And then I’ll draw the drawing! Thank you!",
       "candy": "Candy!!! Is it for ME? Can I have it right now? Please? Before Maya says no? Thank you thank you!",
       "cupcake": "A cupcake!!! With a cherry! Is it for ME? I’ll eat the cherry LAST! It’s the prize at the end! Thank you thank you!",
@@ -726,7 +726,7 @@
       "tea_cup": "Hmph. Useful enough. Thanks.",
       "coffee": "Hmph. Useful enough. Thanks.",
       "daisy": "Hmph. A weed in a pot. What am I supposed to do with that.",
-      "crimson_rhododendron": "Hmph. Red flower. ...Don’t. Not near the ridge.",
+      "hino": "Hmph. Red flower. ...Don’t. Not near the ridge.",
       "daffodil": "Hmph. A flower. What am I supposed to do with that.",
       "lily": "Hmph. A lily. Fussy thing. What am I supposed to do with that.",
       "clover": "Hmph. Clover. What am I supposed to do with that.",
@@ -761,7 +761,7 @@
       "ribs": "Ribs? Sorry, dear, can't chew on that.",
       "wood": "Oh, dear. Wood. Well, never mind, I’ll find a use for it.",
       "skull": "Oh, dear, no! A skull! Take it away, dear. Please.",
-      "crimson_rhododendron": "Red flowers... how ominous.",
+      "hino": "Red flowers... how ominous.",
       "cursebook": "Oh, dear, no. That’s a nasty book. Take it away, dear. Please.",
       "worn_axe": "Oh, dear. An old axe. It’s been used for something, hasn’t it? Take it away, dear."
     }

@@ -1,0 +1,15 @@
+{"buildings": [
+  {"name": "House of Zoe and Martha", "image": "assets/farm.png", "tile": [3, 2], "hitbox": [16, 144, 160, 88], "doors": []},
+  {"name": "House of Tom, Walter and Ariane", "image": "assets/farm.png", "tile": [12, 2], "hitbox": [16, 144, 160, 88], "doors": []},
+  {"name": "House of Maya and Clover", "image": "assets/farm.png", "tile": [26, 2], "hitbox": [16, 144, 160, 88], "doors": []},
+  {"name": "Cyrus's house", "image": "assets/farm.png", "tile": [35, 2], "hitbox": [16, 144, 160, 88], "doors": []},
+  {"name": "Well", "image": "assets/town/well.png", "tile": [20, 17], "hitbox": [6, 36, 75, 52], "doors": []},
+  {"name": "Fruit stall (awning)", "image": "assets/town/stall1.png", "tile": [11, 14], "hitbox": [0, 0, 0, 0], "doors": []},
+  {"name": "Fruit stall (counter)", "image": "assets/town/stall.png", "tile": [11, 15], "hitbox": [2, 6, 83, 26], "doors": []},
+  {"name": "Fruit stall (post)", "image": "assets/town/stall2.png", "tile": [14, 14], "hitbox": [6, 60, 8, 26], "doors": []},
+  {"name": "Market stall (awning)", "image": "assets/town/stall1.png", "tile": [27, 14], "hitbox": [0, 0, 0, 0], "doors": []},
+  {"name": "Market stall (counter)", "image": "assets/town/stall.png", "tile": [27, 15], "hitbox": [2, 6, 83, 26], "doors": []},
+  {"name": "Market stall (post)", "image": "assets/town/stall2.png", "tile": [30, 14], "hitbox": [6, 60, 8, 26], "doors": []},
+  {"name": "Bench (west)", "image": "assets/town/bench.png", "tile": [14, 21], "hitbox": [0, 8, 74, 26], "doors": []},
+  {"name": "Bench (east)", "image": "assets/town/bench.png", "tile": [28, 21], "hitbox": [0, 8, 74, 26], "doors": []}
+]}

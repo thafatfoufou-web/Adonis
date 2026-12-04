@@ -168,18 +168,14 @@
   "field_flower": {
     "name": "Field flower",
     "type": "material",
-    "icon": "assets/items/field_flower.png",
-    "color": [
-      235,
-      200,
-      90
-    ],
+    "icon": "assets/flowers/your_file_name.png",
+    "color": [235, 200, 90],
     "stackable": true
   },
   "daisy": {
     "name": "Daisy",
     "type": "gift",
-    "icon": "assets/items/1.daisy.png",
+    "icon": "assets/flowers/daisy.png",
     "color": [
       129,
       180,
@@ -187,10 +183,10 @@
     ],
     "stackable": true
   },
-  "crimson_rhododendron": {
-    "name": "Crimson Rhododendron",
+  "hino": {
+    "name": "red_wild_flower",
     "type": "gift",
-    "icon": "assets/items/3.poppy.png",
+    "icon": "assets/flowers/hino.png",
     "color": [
       114,
       68,
@@ -199,9 +195,9 @@
     "stackable": true
   },
   "daffodil": {
-    "name": "Daffodil",
+    "name": "yellow_wild_flower",
     "type": "gift",
-    "icon": "assets/items/4.daffodil.png",
+    "icon": "assets/flowers/daffodil.png",
     "color": [
       174,
       173,
@@ -212,7 +208,7 @@
   "lily": {
     "name": "Lily",
     "type": "gift",
-    "icon": "assets/items/6.lily.png",
+    "icon": "assets/flowers/lily.png",
     "color": [
       132,
       190,

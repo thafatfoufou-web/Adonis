@@ -60,6 +60,14 @@ FALLBACK_COLORS = {
 
 }
 
+# the small frames drawn around the portraits in the dialogue box
+FRAME_COLORS = ["blue", "cream", "gray", "green", "marine", "pink", "purple", "red", "wood", "yellow"]
+
+for color in FRAME_COLORS:
+    # each frame is a piece named "frame_<color>"; its 4 pixel border is never stretched
+    PIECES["frame_" + color] = ("Frame1_" + color + ".png", (4, 4, 4, 4), 1)
+    FALLBACK_COLORS["frame_" + color] = ((255, 240, 205), (170, 121, 89))
+
 _skin = "calm"
 _images = {}          # file name -> loaded picture (or None if the file does not exist)
 _sliced = {}          # (file name, size) -> stretched picture

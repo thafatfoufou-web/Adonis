@@ -1,0 +1,118 @@
+{
+ "version": 1,
+ "profile": {
+  "name": "fabiola",
+  "gender": "female"
+ },
+ "time": {
+  "day": 8,
+  "minutes": 360
+ },
+ "player": {
+  "x": 64.0,
+  "y": 256.0,
+  "facing": [
+   0.0,
+   1.0
+  ],
+  "energy": 80
+ },
+ "inventory": {
+  "slots": [
+   {
+    "id": "shovel",
+    "count": 1
+   },
+   {
+    "id": "pickaxe",
+    "count": 1
+   },
+   {
+    "id": "watering_can",
+    "count": 1
+   },
+   {
+    "id": "cauliflower_seeds",
+    "count": 1
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "selected": 4,
+  "gold": 300
+ },
+ "farm": [
+  {
+   "x": 7,
+   "y": 16,
+   "watered": false,
+   "idle": 2,
+   "crop": null
+  },
+  {
+   "x": 8,
+   "y": 16,
+   "watered": false,
+   "idle": 2,
+   "crop": null
+  },
+  {
+   "x": 7,
+   "y": 15,
+   "watered": false,
+   "idle": 2,
+   "crop": null
+  },
+  {
+   "x": 8,
+   "y": 15,
+   "watered": false,
+   "idle": 2,
+   "crop": null
+  }
+ ],
+ "hives": [],
+ "cows": [],
+ "story": [
+  "met_mira",
+  "mira_c1",
+  "q01_done",
+  "q01_started",
+  "q02_started"
+ ],
+ "quests": {
+  "state": {
+   "q01": {
+    "status": "done",
+    "progress": {
+     "till": 4,
+     "plant": 4,
+     "water": 1
+    },
+    "marks": {},
+    "visit_pending": false,
+    "delivered": {},
+    "reminded": []
+   },
+   "q02": {
+    "status": "active",
+    "progress": {},
+    "marks": {},
+    "visit_pending": false,
+    "delivered": {},
+    "reminded": []
+   }
+  }
+ },
+ "affection": {
+  "points": {
+   "mira": 5
+  },
+  "gifted_today": [],
+  "talked_today": []
+ }
+}

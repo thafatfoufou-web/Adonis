@@ -15,7 +15,6 @@ Add interior ?
 
 
 
-shipping_box.png -
 
 
 
@@ -49,3 +48,10 @@ Small things anytime
 
 
 to change add cooking and food sprite?
+
+
+Still to cut (the game uses colored squares until you do):
+
+assets/tiles/town/cobble.png: a plain 16×16 square from the white cobble patch in exterior_houses_trees_paths.png. Tiles are scaled to 32 automatically.
+assets/tiles/interior/floor.png, wall.png, mat.png: 16×16 cuts from interior_walls_floors.png. The floor is the tan stone at the bottom right and the wall is the grey stone block.
+assets/town/bench.png: the long bench from TX Village Props.png, around x452–526, y88–127.

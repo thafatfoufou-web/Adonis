@@ -5,7 +5,7 @@
   "gender": "male"
  },
  "time": {
-  "day": 44,
+  "day": 53,
   "minutes": 360
  },
  "player": {
@@ -33,16 +33,19 @@
    },
    {
     "id": "milk",
-    "count": 1
+    "count": 2
    },
-   null,
+   {
+    "id": "mad_honey",
+    "count": 2
+   },
    null,
    null,
    null,
    null,
    null
   ],
-  "selected": 4,
+  "selected": 2,
   "gold": 835
  },
  "farm": [],
@@ -50,7 +53,7 @@
   {
    "x": 16,
    "y": 7,
-   "days": 2
+   "days": 3
   }
  ],
  "cows": [
@@ -201,7 +204,6 @@
     "status": "done",
     "progress": {},
     "marks": {},
-    "visit_pending": false,
     "delivered": {
      "veg": {
       "cauliflower": 3,
@@ -216,7 +218,8 @@
     },
     "reminded": [
      33
-    ]
+    ],
+    "visit_pending": false
    }
   }
  },
@@ -229,10 +232,11 @@
    "ariane": 40,
    "walter": 40,
    "tom": 20,
-   "mira": 370,
+   "mira": 380,
    "littleGirl": 25
   },
   "gifted_today": [],
   "talked_today": []
- }
+ },
+ "map": "farm"
 }

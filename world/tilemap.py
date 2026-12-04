@@ -27,8 +27,12 @@ class TileMap:
         self.blockers = set()   # tiles made solid by things placed later, like beehives
         self.moving_obstacles = []   # rectangles of things that move (cows), set by main.py every frame
 
-        self.story = None            # set by main.py: buildings with a "requires" flag only exist once it is set
+        self.story = None
+        
+        self.farming = True          
         self.all_buildings = []
+
+        
         if buildings_path is not None:
             with open(buildings_path) as f:
                 building_data = json.load(f)
@@ -97,8 +101,9 @@ class TileMap:
 
     def is_tillable(self, tx, ty):
         """Return True if the shovel can turn this tile into soil."""
-        if (tx, ty) in self.blockers:
-            return False
+        if not self.farming or (tx, ty) in self.blockers:
+             return False
+        
         definition = self.get_definition_at(tx, ty)
         return definition.get("tillable", False)
 

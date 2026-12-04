@@ -1,0 +1,5 @@
+{"buildings": [
+  {"name": "Sofa", "image": "assets/furniture/classic_furnitureset_05.png", "tile": [3, 2], "hitbox": [0, 12, 52, 25], "doors": []},
+  {"name": "Wardrobe", "image": "assets/furniture/classic_furnitureset_16.png", "tile": [10, 2], "hitbox": [0, 25, 26, 30], "doors": []},
+  {"name": "Chair", "image": "assets/furniture/classic_furnitureset_08.png", "tile": [8, 4], "hitbox": [0, 16, 16, 16]}
+]}

@@ -1,11 +1,11 @@
 {
  "version": 1,
  "profile": {
-  "name": "a",
+  "name": "thafat",
   "gender": "female"
  },
  "time": {
-  "day": 16,
+  "day": 41,
   "minutes": 360
  },
  "player": {
@@ -31,41 +31,33 @@
     "id": "watering_can",
     "count": 1
    },
-   null,
    {
-    "id": "cauliflower",
+    "id": "cauliflower_seeds",
+    "count": 4
+   },
+   {
+    "id": "beehive",
     "count": 1
    },
    {
-    "id": "wood",
+    "id": "field_flower",
     "count": 5
    },
-   null,
+   {
+    "id": "hino",
+    "count": 4
+   },
    null,
    null,
    null
   ],
-  "selected": 2,
-  "gold": 350
+  "selected": 6,
+  "gold": 0
  },
  "farm": [
   {
-   "x": 5,
-   "y": 15,
-   "watered": false,
-   "idle": 1,
-   "crop": null
-  },
-  {
    "x": 6,
-   "y": 15,
-   "watered": false,
-   "idle": 1,
-   "crop": null
-  },
-  {
-   "x": 6,
-   "y": 16,
+   "y": 9,
    "watered": false,
    "idle": 0,
    "crop": {
@@ -78,13 +70,10 @@
  "cows": [],
  "story": [
   "ariane_c1",
-  "ariane_c2",
   "cyrus_c1",
   "foreigner_c1",
-  "foreigner_c2",
-  "jonas_gift",
+  "hive_offered",
   "littleGirl_c1",
-  "littleGirl_c2",
   "martha_c1",
   "martha_c2",
   "maya_c1",
@@ -102,24 +91,22 @@
   "mira_c1",
   "mira_c2",
   "mira_c3",
-  "picked_wood1",
-  "picked_wood2",
-  "picked_wood3",
-  "picked_wood4",
-  "picked_wood5",
+  "picked_flower1",
+  "picked_flower2",
+  "picked_flower3",
+  "picked_flower4",
+  "picked_flower5",
   "q01_done",
   "q01_started",
   "q02_done",
   "q02_started",
-  "q03_done",
   "q03_started",
-  "q04_started",
   "q05_started",
+  "q06_started",
+  "q07_started",
   "shop_carrots",
-  "shop_tier_2",
   "tom_c1",
   "tom_c2",
-  "tom_c3",
   "walter_c1",
   "walter_c2"
  ],
@@ -128,7 +115,7 @@
    "q01": {
     "status": "done",
     "progress": {
-     "till": 3,
+     "till": 2,
      "plant": 1,
      "water": 1
     },
@@ -146,20 +133,8 @@
     "visit_pending": false
    },
    "q03": {
-    "status": "done",
-    "progress": {
-     "earn": 100
-    },
-    "marks": {},
-    "delivered": {},
-    "reminded": [],
-    "visit_pending": false
-   },
-   "q04": {
     "status": "active",
-    "progress": {
-     "wood": 5
-    },
+    "progress": {},
     "marks": {},
     "delivered": {},
     "reminded": [],
@@ -167,27 +142,51 @@
    },
    "q05": {
     "status": "active",
+    "progress": {
+     "pick": 5
+    },
+    "marks": {},
+    "delivered": {},
+    "reminded": [],
+    "visit_pending": false
+   },
+   "q06": {
+    "status": "active",
     "progress": {},
     "marks": {},
-    "visit_pending": false,
     "delivered": {},
-    "reminded": []
+    "reminded": [],
+    "visit_pending": false
+   },
+   "q07": {
+    "status": "active",
+    "progress": {},
+    "marks": {},
+    "delivered": {},
+    "reminded": [
+     33,
+     36,
+     39,
+     40
+    ],
+    "visit_pending": false
    }
   }
  },
  "affection": {
   "points": {
-   "mira": 25,
-   "tom": 15,
-   "ariane": 10,
-   "walter": 10,
-   "littleGirl": 10,
-   "maya": 10,
-   "cyrus": 10,
+   "mira": 65,
    "martha": 10,
-   "foreigner": 65
+   "tom": 10,
+   "walter": 10,
+   "maya": 10,
+   "cyrus": 5,
+   "littleGirl": 5,
+   "ariane": 5,
+   "foreigner": 5
   },
   "gifted_today": [],
   "talked_today": []
- }
+ },
+ "map": "farm"
 }

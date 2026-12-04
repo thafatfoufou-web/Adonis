@@ -1,0 +1,23 @@
+{
+ "start": "farm",
+ "maps": {
+  "farm": {"file": "maps/farm_big.txt", "buildings": "data/buildings.json", "farming": true},
+  "town": {"file": "maps/town.txt", "buildings": "data/buildings_town.json"},
+  "zoe_house": {"file": "maps/house.txt", "buildings": "data/buildings_house.json"},
+  "tom_house": {"file": "maps/house.txt", "buildings": "data/buildings_house.json"},
+  "maya_house": {"file": "maps/house.txt", "buildings": "data/buildings_house.json"},
+  "cyrus_house": {"file": "maps/house.txt", "buildings": "data/buildings_house.json"}
+ },
+ "warps": [
+  {"map": "farm", "tiles": [[28, 45]], "to": "town", "arrive": [21, 3]},
+  {"map": "town", "tiles": [[21, 0], [22, 0]], "to": "farm", "arrive": [28, 44]},
+  {"map": "town", "tiles": [[5, 10], [6, 10]], "to": "zoe_house", "arrive": [6, 8]},
+  {"map": "zoe_house", "tiles": [[6, 9], [7, 9]], "to": "town", "arrive": [5, 11]},
+  {"map": "town", "tiles": [[14, 10], [15, 10]], "to": "tom_house", "arrive": [6, 8]},
+  {"map": "tom_house", "tiles": [[6, 9], [7, 9]], "to": "town", "arrive": [14, 11]},
+  {"map": "town", "tiles": [[28, 10], [29, 10]], "to": "maya_house", "arrive": [6, 8]},
+  {"map": "maya_house", "tiles": [[6, 9], [7, 9]], "to": "town", "arrive": [28, 11]},
+  {"map": "town", "tiles": [[37, 10], [38, 10]], "to": "cyrus_house", "arrive": [6, 8]},
+  {"map": "cyrus_house", "tiles": [[6, 9], [7, 9]], "to": "town", "arrive": [37, 11]}
+ ]
+}

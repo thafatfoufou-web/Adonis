@@ -3,7 +3,8 @@
 import os
 import pygame
 
-MAP_FILE = "maps/farm_big.txt"
+
+MAPS_FILE = "data/maps.json"         
 TILES_FILE = "data/tiles.json"
 BUILDINGS_FILE = "data/buildings.json"
 NPCS_FILE = "data/npcs.json"
@@ -12,6 +13,7 @@ QUESTS_FILE = "data/quests.json"
 PICKUPS_FILE = "data/pickups.json"
 ITEMS_FILE = "data/items.json"
 GIFTS_FILE = "data/gifts.json"
+
 
 PLAYER_SPRITES = {                
     "female": "assets/characters/fmc.png",
@@ -60,7 +62,7 @@ MISSING_IMAGE_COLOR = (255, 0, 255)
 # ============================================================
 START_OF_DAY = 6 * 60             # minutes since midnight: the day starts at 6:00
 END_OF_DAY = 24 * 60              # the day ends at midnight
-DAY_LENGTH_SECONDS = 27           # real seconds from START_OF_DAY to END_OF_DAY
+DAY_LENGTH_SECONDS = 50           # real seconds from START_OF_DAY to END_OF_DAY
 MINUTES_PER_SECOND = (END_OF_DAY - START_OF_DAY) / DAY_LENGTH_SECONDS
 MORNING_WINDOW = 90               # minutes after waking during which quests with a visit may start
 SEASON_LENGTH = 28                # days in one season (every quest date in the Quest Bible is counted from this)
@@ -117,12 +119,10 @@ SHOP_STOCK = [
 # The tabs of the shop window, in this order. A tab only shows up once it has something unlocked.
 # Every entry of SHOP_STOCK needs a "tab" that is one of these names.
 SHOP_TABS = ("Farm", "Flowers", "Food", "Materials", "Jewels", "Other")
-# Gifts sold by Jonas once the player has greeted everyone (flag "shop_carrots").
-# tab name -> {item id: price in gold}. Edit a price here, move a line to another tab,
-# or delete a line to stop selling that gift. The order here is the order on the shelf.
+
 GIFT_SHOP = {
     "Flowers": {
-        "daisy": 20, "daffodil": 25, "lily": 30,
+        "daisy": 20, "daffodil": 25, "lily": 30, "hino":25
     },
     "Food": {
         "candy": 15, "apple": 20, "cookie": 25, "donut": 35, "cupcake": 45,
@@ -325,6 +325,26 @@ DIALOGUE_STYLES = {
     "Clover": {"piece": "dialogue_clover", "text": TEXT, "name": TEXT},
     "Walter": {"piece": "dialogue_elder", "text": TEXT, "name": TEXT},
     "Martha": {"piece": "dialogue_elder", "text": TEXT, "name": TEXT},
+}
+
+DIALOGUE_MIN_TIME = 600   # milliseconds a line stays before the player can skip it
+
+PORTRAIT_FOLDER = "assets/portraits/"
+PORTRAIT_SIZE = 84        # portrait is drawn at this size inside its frame
+PORTRAIT_PADDING = 12     # space around the framed portrait
+PORTRAIT_FRAME_BORDER = 4 * UI_PIXEL_SCALE    # thickness of the frame picture's border on screen
+
+# which frame goes around each villager's portrait (change the colors as you like)
+PORTRAIT_FRAMES = {
+    "Zoe": "frame_blue",
+    "Maya": "frame_red",
+    "Cyrus": "frame_marine",
+    "Tom": "frame_wood",
+    "Jonas": "frame_yellow",
+    "Ariane": "frame_green",
+    "Clover": "frame_pink",
+    "Walter": "frame_gray",
+    "Martha": "frame_gray",
 }
 
 

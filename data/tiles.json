@@ -33,7 +33,7 @@
   },
   "4": {
     "name": "Shipping box",
-    "image": "assets/tiles/shipping_box.png",
+    "image": "assets/tiles/town/bin.png",
     "color": [
       170,
       60,
@@ -474,16 +474,16 @@
     "solid": true
   },
   "50": {
-    "name": "Lily",
-    "image": "assets/tiles/lily.png",
-    "color": [240, 240, 220],
+    "name": "Red wildflower",
+    "image": "assets/flowers/hino.png",
+    "color": [200, 60, 60],
     "solid": false,
     "flower": true
   },
   "51": {
-    "name": "Yellow azalea",
-    "image": "assets/tiles/yellow azalea.png",
-    "color": [240,200,40],
+    "name": "Yellow wildflower",
+    "image": "assets/flowers/daffodil.png",
+    "color": [240, 200, 40],
     "solid": false,
     "flower": true
   },
@@ -496,5 +496,17 @@
       150
     ],
     "solid": false
-  }
+  },
+  "53": {"name": "Daisy", "image": "assets/flowers/daisy.png", "color": [250, 250, 230], "solid": false, "flower": true},
+  "60": {"name": "Cobblestone", "image": "assets/tiles/town/cobble.png", "color": [176, 166, 150], "solid": false, "ground": null},
+  "61": {"name": "Barrel", "image": "assets/tiles/town/barrel.png", "color": [140, 95, 55], "solid": true, "object": true, "hitbox": [4, 10, 24, 20]},
+  "62": {"name": "Chest", "image": "assets/tiles/town/bin.png", "color": [120, 80, 50], "solid": true, "object": true, "hitbox": [2, 12, 28, 18]},
+  "63": {"name": "Sack", "image": "assets/tiles/town/sac.png", "color": [190, 160, 110], "solid": true, "object": true, "hitbox": [4, 10, 24, 20]},
+  "64": {"name": "Lantern", "image": "assets/tiles/town/lantern.png", "color": [240, 190, 80], "solid": true, "object": true, "hitbox": [8, 14, 16, 14]},
+  "65": {"name": "Signpost", "image": "assets/tiles/town/sign.png", "color": [140, 100, 60], "solid": true, "object": true, "hitbox": [10, 16, 12, 14]},
+  "66": {"name": "Signpost (arrow)", "image": "assets/tiles/town/left_sign.png", "color": [140, 100, 60], "solid": true, "object": true, "hitbox": [10, 16, 12, 14]},
+  "67": {"name": "Clay pot", "image": "assets/tiles/town/pot.png", "color": [170, 100, 70], "solid": true, "object": true, "hitbox": [8, 12, 16, 16]},
+  "70": {"name": "House wall", "image": "assets/tiles/interior/wall.png", "color": [96, 104, 120], "solid": true},
+  "71": {"name": "House floor", "image": "assets/tiles/interior/floor.png", "color": [176, 150, 112], "solid": false, "ground": null},
+  "72": {"name": "Door mat", "image": "assets/tiles/interior/mat.png", "color": [150, 70, 60], "solid": false, "ground": null}
 }

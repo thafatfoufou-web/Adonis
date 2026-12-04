@@ -1,6 +1,7 @@
 """NPC dialogues: loading the lines and the dialogue box."""
 
 import json
+import os
 import random
 import pygame
 import config
@@ -87,6 +88,39 @@ def split_speaker(line, default):
     return default, line
 
 
+_portrait_cache = {}
+
+
+def split_mood(text):
+    """Return (mood, text). A text that starts with a tag like "[laugh] " has that mood,
+    any other text has the mood "normal"."""
+    if text.startswith("["):
+        end = text.find("] ")
+        if end != -1:
+            mood = text[1:end]
+            rest = text[end + 2:]
+            return mood, rest
+    return "normal", text
+
+
+def get_portrait(speaker, mood):
+    """Return the portrait picture of a speaker for a mood, or None if the file does not exist.
+    Each picture is loaded and resized only once."""
+    key = speaker.lower() + "_" + mood
+    if key in _portrait_cache:
+        return _portrait_cache[key]
+
+    picture = None
+    path = config.PORTRAIT_FOLDER + key + ".png"
+    if os.path.exists(path):
+        picture = pygame.image.load(path).convert_alpha()
+        size = (config.PORTRAIT_SIZE, config.PORTRAIT_SIZE)
+        picture = pygame.transform.smoothscale(picture, size)
+
+    _portrait_cache[key] = picture
+    return picture
+
+
 def wrap_text(text, font, max_width):
     """Cut a long text into lines that each fit in max_width pixels."""
     words = text.split()
@@ -129,6 +163,7 @@ class DialogueBox:
         self.speaker = ""
         self.lines = []
         self.index = 0
+        self.shown_at = 0          # time (ms) when the current line appeared
 
     def open(self, speaker, lines):
         """Start a conversation by showing the first line."""
@@ -136,14 +171,23 @@ class DialogueBox:
         self.speaker = speaker
         self.lines = lines
         self.index = 0
+        self.shown_at = pygame.time.get_ticks()
 
     def close(self):
         """Close the box right away."""
         self.is_open = False
 
+    def can_advance(self):
+        """Return True when the current line has been on screen long enough to be skipped."""
+        elapsed = pygame.time.get_ticks() - self.shown_at
+        return elapsed >= config.DIALOGUE_MIN_TIME
+
     def advance(self):
-        """Go to the next line and close the box after the last one."""
+        """Go to the next line (if the wait is over) and close the box after the last one."""
+        if not self.can_advance():
+            return
         self.index += 1
+        self.shown_at = pygame.time.get_ticks()
         if self.index >= len(self.lines):
             self.is_open = False
 
@@ -159,11 +203,16 @@ class DialogueBox:
         self.advance()
 
     def draw(self, screen, font, small_font):
-        """Draw the box, the speaker's name plate, the current line and a bobbing arrow."""
+        """Draw the box, the speaker's name plate, the portrait, the current line and a bobbing arrow."""
         if not self.is_open:
             return
 
         speaker, current_line = split_speaker(self.lines[self.index], self.speaker)
+        mood, current_line = split_mood(current_line)
+        portrait = get_portrait(speaker, mood)
+        if portrait is None:
+            portrait = get_portrait(speaker, "normal")    # unknown mood: use the normal face
+
         margin = config.DIALOGUE_BOX_MARGIN
         box = pygame.Rect(margin, config.DIALOGUE_BOX_Y,
                           screen.get_width() - 2 * margin, config.DIALOGUE_BOX_HEIGHT)
@@ -180,14 +229,31 @@ class DialogueBox:
         padding = config.DIALOGUE_TEXT_PADDING
         text_x = inner.x + padding
         text_width = inner.width - 2 * padding
+
+        if portrait is not None:
+            frame_name = config.PORTRAIT_FRAMES.get(speaker, "frame_cream")
+            frame_border = config.PORTRAIT_FRAME_BORDER
+            frame_size = portrait.get_width() + 2 * frame_border
+
+            frame = pygame.Rect(0, 0, frame_size, frame_size)
+            frame.x = inner.x + config.PORTRAIT_PADDING
+            frame.centery = inner.centery
+
+            theme.draw_piece(screen, frame, frame_name)      # the frame first
+            screen.blit(portrait, (frame.x + frame_border, frame.y + frame_border))   # the face on top
+
+            shift = frame_size + config.PORTRAIT_PADDING
+            text_x += shift          # the text starts after the framed portrait
+            text_width -= shift
+
         line_y = inner.y + 26
         for row in wrap_text(current_line, font, text_width):
             theme.draw_text(screen, font, row, text_color, (text_x, line_y))
             line_y += config.DIALOGUE_LINE_SPACING
 
-        bob = (pygame.time.get_ticks() // 400) % 2 * 3
-        x = inner.right - 26
-        y = inner.bottom - 22 + bob
-        points = [(x - 7, y - 4), (x + 7, y - 4), (x, y + 5)]
-        pygame.draw.polygon(screen, name_color, points)
-        
+        if self.can_advance():
+            bob = (pygame.time.get_ticks() // 400) % 2 * 3
+            x = inner.right - 26
+            y = inner.bottom - 22 + bob
+            points = [(x - 7, y - 4), (x + 7, y - 4), (x, y + 5)]
+            pygame.draw.polygon(screen, name_color, points)

@@ -21,7 +21,6 @@ from ui.ending import EndingScreen, find_ending
 from systems.save import build_save, apply_save, write_save
 from ui.shop import Shop, sell_selected
 from ui import theme
-from world.tilemap import TileMap
 from systems.story import Story
 from systems.quests import Quests
 from systems.pickups import Pickups
@@ -29,6 +28,7 @@ from systems.visits import Visits
 from systems.apiary import Apiary
 from systems.affection import Affection
 from core.mood import Mood
+from world.maps import Maps
 
 pygame.init()
 window_flags = pygame.SCALED | (pygame.FULLSCREEN if config.FULLSCREEN else 0)
@@ -48,10 +48,13 @@ next_screen = None          # the pause menu sets it to "menu"
 
 def start_session(new_profile):
     """Build a fresh game (a new one, or the loaded save inside new_profile)."""
+    global maps, current_map
     global profile, world, player, camera, game_time, farm, apiary, shop, hud, npcs, cows
     global affection, dialogues, dialogue_box, inventory, energy, story, night, mood, quests, pending_notices, pickups, visits, summary, quest_log, day_stats, quests_done_at_dawn, ending
     profile = new_profile
-    world = TileMap(config.MAP_FILE, config.TILES_FILE, config.BUILDINGS_FILE)
+    maps = Maps(config.MAPS_FILE)
+    current_map = maps.start
+    world = maps.get(current_map)
     player = Player(*config.PLAYER_START, profile["sprite"])
     camera = Camera(screen.get_size(), world.pixel_size, config.CAMERA_PADDING)
     game_time = GameTime()
@@ -69,6 +72,7 @@ def start_session(new_profile):
     energy = Energy()
     story = Story()
     quests = Quests(config.QUESTS_FILE, story)
+    maps.story = story
     world.story = story                 # lets buildings (the barn) appear when their story flag is set
     pickups = Pickups(config.PICKUPS_FILE)
     visits = Visits()
@@ -86,6 +90,9 @@ def start_session(new_profile):
         apply_save(profile["save"], game_time, player, energy, inventory, farm, apiary, world, cows, story)
         quests.load(profile["save"].get("quests"))
         affection.load(profile["save"].get("affection"))
+        saved_map = profile["save"].get("map", "farm")
+        if saved_map in maps.info:
+            go_to_map(saved_map)           # a game saved in town continues in town
     else:
         for item_id, count in config.STARTING_ITEMS:
             inventory.add_item(item_id, count)
@@ -116,9 +123,27 @@ COW_MESSAGES = {
 }
 
 
+def on_farm():
+    """Return True while the player is on the farm map (soil, crops, hives, cows and villagers live there)."""
+    return current_map == "farm"
+
+
+def go_to_map(name, tile=None):
+    """Move the player to another map. tile is where the player appears; without it the position stays."""
+    global world, current_map
+    current_map = name
+    world = maps.get(name)
+    camera.set_bounds(world.pixel_size, config.CAMERA_PADDING)
+    if tile is not None:
+        size = config.TILE_SIZE
+        player.pos = pygame.Vector2(tile[0] * size + (size - player.width) // 2,
+                                    tile[1] * size + (size - player.height) // 2)
+
+
 def save_game():
     """Write the save file of the slot this game was started in. Return True if it worked."""
     data = build_save(profile, game_time, player, energy, inventory, farm, apiary, cows, story, quests, affection)
+    data["map"] = current_map
     return write_save(data, profile["slot"])
 
 
@@ -194,6 +219,7 @@ def start_new_day(slept):
         npc.go_home()
     for cow in cows:
         cow.new_day()
+    go_to_map("farm")                   # you always wake up at home, even after passing out in town
     player.respawn_home()               # you always wake up at home, even after passing out far away
 
     if slept:
@@ -233,14 +259,14 @@ def interact(target=None):
     action = world.get_action(tx, ty)
 
     npc_found = None
-    for npc in npcs:
-        if npc.tile == (tx, ty):
-            npc_found = npc
-
     cow_found = None
-    for cow in cows:
-        if cow.is_on_tile(tx, ty):
-            cow_found = cow
+    if on_farm():                      # villagers, cows and pickups only exist on the farm map for now
+        for npc in npcs:
+            if npc.tile == (tx, ty):
+                npc_found = npc
+        for cow in cows:
+            if cow.is_on_tile(tx, ty):
+                cow_found = cow
 
     handin_lines = None
     if npc_found is not None:
@@ -268,7 +294,7 @@ def interact(target=None):
             day_stats["milk"] += 1
         text, color = COW_MESSAGES[milk_result]
         hud.show_notice(text, 2, color)
-    elif pickups.at(tx, ty, story, quests) is not None:
+    elif on_farm() and pickups.at(tx, ty, story, quests) is not None:
         text, good = pickups.pick(tx, ty, inventory, story, quests)
         hud.show_notice(text, 2, config.GOOD if good else config.BAD)
     elif action == "shop":
@@ -288,7 +314,7 @@ def interact(target=None):
         else:
             game_time.new_day()
             start_new_day(slept=True)
-    else:
+    elif on_farm():
         taken = set(farm.soil) | {npc.tile for npc in npcs} | {player.get_tile()}
         hive_result = apiary.use(tx, ty, inventory, energy, story, taken)
         if hive_result is not None:
@@ -331,7 +357,7 @@ def find_gift_target():
     px, py = player.get_rect().center
     reach = (config.GIFT_REACH + 0.5) * config.TILE_SIZE
     best, best_score = None, None
-    for npc in npcs:
+    for npc in (npcs if on_farm() else []):
         dx, dy = npc.pos.x - px, npc.pos.y - py
         distance = (dx * dx + dy * dy) ** 0.5
         if distance > reach:
@@ -491,21 +517,28 @@ def update(dt):
                 break
             player.pos.y += 8
 
+        # stepping on a warp tile (a map exit or a house door mat) takes the player to another map
+        warp = maps.find_warp(current_map, player.get_tile())
+        if warp is not None:
+            go_to_map(warp["to"], warp["arrive"])
+
         if game_time.update(dt):
             start_new_day(slept=False)
 
+        farm_world = maps.get("farm")          # villagers and cows keep living on the farm map
         for npc in npcs:
-            npc.update(dt, game_time.minutes, world)
+            npc.update(dt, game_time.minutes, farm_world)
 
         # a villager who has a quest for the player walks over and talks
-        visits.update(dt, quests, npcs, player, world, inventory, story,
-                      lambda name, lines: dialogue_box.open(name, personalize(lines, profile["name"])),
-                      lambda text: hud.show_notice(text, 3, config.BAD))
+        if on_farm():
+            visits.update(dt, quests, npcs, player, world, inventory, story,
+                          lambda name, lines: dialogue_box.open(name, personalize(lines, profile["name"])),
+                          lambda text: hud.show_notice(text, 3, config.BAD))
 
         blocked = set(farm.soil) | {npc.tile for npc in npcs} | {player.get_tile()}
         for cow in cows:
-            cow.update(dt, world, blocked, player.get_rect(), cows)
-        world.moving_obstacles = [cow.get_hitbox() for cow in cows]
+            cow.update(dt, farm_world, blocked, player.get_rect(), cows)
+        farm_world.moving_obstacles = [cow.get_hitbox() for cow in cows]
     hud.update(dt)
     if ending.is_open:
         return
@@ -534,15 +567,16 @@ def draw():
     """Draw one frame: world, farm, characters in depth order, hover outline, night and interface."""
     screen.fill((0, 0, 0))
     world.draw(screen, camera)
-    farm.draw(screen, camera)
-    pickups.draw(screen, camera, story, quests)
-    apiary.draw(screen, camera)
+    if on_farm():
+        farm.draw(screen, camera)
+        pickups.draw(screen, camera, story, quests)
+        apiary.draw(screen, camera)
     if config.MOOD_ENABLED:
         mood.draw(screen, config.MOOD_STRENGTH)
 
     # objects, buildings, villagers, cows and the player: all sorted by the height of their feet
     drawables = world.get_depth_items(screen, camera)
-    for walker in npcs + cows:
+    for walker in (npcs + cows if on_farm() else []):
         drawables.append((walker.get_feet_y(), lambda w=walker: w.draw(screen, small_font, camera)))
     drawables.append((player.get_rect().bottom, lambda: player.draw(screen, camera)))
     drawables.sort(key=lambda item: item[0])      # stable: on a tie the player stays in front
